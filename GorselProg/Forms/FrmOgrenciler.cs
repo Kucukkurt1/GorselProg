@@ -228,26 +228,23 @@ public class FrmOgrenciler : Sayfa
             return;
         }
 
-        if (_seciliId == 0)
+        var uye = new OgrenciKaydi
         {
-            OrnekDepo.EkleOgrenci(new OgrenciKaydi
-            {
-                Ad = ad,
-                Soyad = soyad,
-                Telefon = txtTelefon.Text.Trim(),
-                Mail = mail
-            });
-        }
-        else
+            Id = _seciliId,
+            Ad = ad,
+            Soyad = soyad,
+            Telefon = txtTelefon.Text.Trim(),
+            Mail = mail
+        };
+        var kaydedildi = Dene(() =>
         {
-            var uye = OrnekDepo.Ogrenci(_seciliId);
-            uye.Ad = ad;
-            uye.Soyad = soyad;
-            uye.Telefon = txtTelefon.Text.Trim();
-            uye.Mail = mail;
-            OrnekDepo.GuncelleOgrenci(uye);
-        }
-        Temizle();
+            if (_seciliId == 0)
+                OrnekDepo.EkleOgrenci(uye);
+            else
+                OrnekDepo.GuncelleOgrenci(uye);
+        });
+        if (kaydedildi)
+            Temizle();
     }
 
     private static bool MailGecerli(string mail)
@@ -268,7 +265,9 @@ public class FrmOgrenciler : Sayfa
         }
         if (!Onay("Bu üyeyi silmek istiyor musunuz?"))
             return;
-        var hata = OrnekDepo.SilOgrenci(_seciliId);
+        string? hata = null;
+        if (!Dene(() => hata = OrnekDepo.SilOgrenci(_seciliId)))
+            return;
         if (hata != null)
         {
             Uyar(hata);

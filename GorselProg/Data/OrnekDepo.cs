@@ -67,7 +67,12 @@ public static class OrnekDepo
         Kitaplar.Add(kitap);
     }
 
-    public static void GuncelleKitap(KitapKaydi kitap) => Db.KitapGuncelle(kitap);
+    public static void GuncelleKitap(KitapKaydi kitap)
+    {
+        // Liste, veritabanı kaydı başarılı olduktan sonra değişir.
+        Db.KitapGuncelle(kitap);
+        Kitaplar[Kitaplar.FindIndex(k => k.Id == kitap.Id)] = kitap;
+    }
 
     public static string? SilKitap(int id)
     {
@@ -84,7 +89,11 @@ public static class OrnekDepo
         Ogrenciler.Add(ogrenci);
     }
 
-    public static void GuncelleOgrenci(OgrenciKaydi ogrenci) => Db.UyeGuncelle(ogrenci);
+    public static void GuncelleOgrenci(OgrenciKaydi ogrenci)
+    {
+        Db.UyeGuncelle(ogrenci);
+        Ogrenciler[Ogrenciler.FindIndex(o => o.Id == ogrenci.Id)] = ogrenci;
+    }
 
     public static string? SilOgrenci(int id)
     {

@@ -64,21 +64,30 @@ public class FrmKitapDetay : Sayfa
             return;
         }
 
-        int satirY = 416;
+        var liste = new Panel
+        {
+            Location = new Point(28, 416),
+            Size = new Size(968, 180),
+            BackColor = Tema.Kagit,
+            AutoScroll = true
+        };
+        Kagit.Controls.Add(liste);
+
+        int satirY = 0;
         foreach (var odunc in gecmis)
         {
             var ogrenci = OrnekDepo.Ogrenci(odunc.OgrenciId);
             var durum = odunc.Acik
                 ? (odunc.GecenGun > 0 ? $"{odunc.GecenGun} gün gecikti" : "Açık")
                 : $"İade {odunc.Iade:d MMMM} · {odunc.CezaTL:0} TL";
-            Kagit.Controls.Add(new Label
+            liste.Controls.Add(new Label
             {
                 Text = $"{ogrenci.AdSoyad}   ·   veriliş {odunc.Verilis.ToString("d MMMM", tr)}   ·   {durum}",
                 Font = Tema.Govde,
                 ForeColor = odunc.GecenGun > 0 ? Tema.Hata : Tema.Yazi,
                 BackColor = Tema.Kagit,
                 AutoSize = false,
-                Location = new Point(28, satirY),
+                Location = new Point(0, satirY),
                 Size = new Size(900, 24)
             });
             satirY += 28;

@@ -1,3 +1,5 @@
+using Microsoft.Data.SqlClient;
+
 namespace GorselProg.UI;
 
 public class Sayfa : Form
@@ -66,6 +68,29 @@ public class Sayfa : Form
     protected static void Uyar(string mesaj)
     {
         MessageBox.Show(mesaj, "Kütüphane", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+    }
+
+    /// <summary>Veritabanı işlemini çalıştırır. Hata olursa uyarı gösterir ve false döner.</summary>
+    protected static bool Dene(Action islem)
+    {
+        try
+        {
+            islem();
+            return true;
+        }
+        catch (SqlException ex)
+        {
+            MessageBox.Show(
+                "Veritabanı işlemi tamamlanamadı.\n\n" + ex.Message,
+                "Kütüphane",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+        }
+        catch (InvalidOperationException ex)
+        {
+            Uyar(ex.Message);
+        }
+        return false;
     }
 
     protected static bool Onay(string mesaj)

@@ -364,6 +364,7 @@ public class FrmOdunc : Sayfa
         txtIadeAra.TextChanged += (_, _) => IadeSonuclari();
         pnlIadeSonuc.Location = new Point(20, 100);
         pnlIadeSonuc.Size = new Size(434, 270);
+        pnlIadeSonuc.AutoScroll = true;
         pnlIadeSonuc.BackColor = Color.White;
         kart.Controls.Add(pnlIadeSonuc);
         return kart;
@@ -413,6 +414,7 @@ public class FrmOdunc : Sayfa
     private void IadeSonuclari()
     {
         pnlIadeSonuc.Controls.Clear();
+        pnlIadeSonuc.AutoScrollPosition = Point.Empty;
         var aranan = txtIadeAra.Text.Trim();
         var liste = OrnekDepo.AcikOduncler().Where(odunc =>
         {
@@ -454,7 +456,7 @@ public class FrmOdunc : Sayfa
         var satir = new Panel
         {
             Location = new Point(0, y),
-            Size = new Size(434, 64),
+            Size = new Size(408, 64),
             BackColor = secili ? Tema.Kagit : Color.White,
             Cursor = Cursors.Hand
         };
@@ -480,7 +482,7 @@ public class FrmOdunc : Sayfa
             ForeColor = Tema.Yazi,
             BackColor = satir.BackColor,
             Location = new Point(58, 8),
-            Size = new Size(240, 22)
+            Size = new Size(220, 22)
         });
         satir.Controls.Add(new Label
         {
@@ -489,7 +491,7 @@ public class FrmOdunc : Sayfa
             ForeColor = Tema.Yazi,
             BackColor = satir.BackColor,
             Location = new Point(58, 32),
-            Size = new Size(240, 20)
+            Size = new Size(220, 20)
         });
         var durum = odunc.GecenGun > 0
             ? $"{odunc.GecenGun} gün"
@@ -501,7 +503,7 @@ public class FrmOdunc : Sayfa
             ForeColor = odunc.GecenGun > 0 ? Tema.Hata : Tema.Yazi,
             BackColor = satir.BackColor,
             TextAlign = ContentAlignment.MiddleRight,
-            Location = new Point(300, 0),
+            Location = new Point(280, 0),
             Size = new Size(120, 64)
         });
         return satir;
@@ -531,7 +533,10 @@ public class FrmOdunc : Sayfa
             lblCezaTutar.ForeColor = Tema.Yazi;
             lblCezaTutar.Text = "0 TL";
         }
+        // Liste yeniden çizilirken kaydırma yeri korunur.
+        var kaydirma = -pnlIadeSonuc.AutoScrollPosition.Y;
         IadeSonuclari();
+        pnlIadeSonuc.AutoScrollPosition = new Point(0, kaydirma);
     }
 
     private static string Harf(string adSoyad)
@@ -552,7 +557,9 @@ public class FrmOdunc : Sayfa
             Uyar("Üye ve kitap seçilmelidir.");
             return;
         }
-        var hata = OrnekDepo.OduncVer(_uyeId, _kitapId, dtpSonTeslim.Value);
+        string? hata = null;
+        if (!Dene(() => hata = OrnekDepo.OduncVer(_uyeId, _kitapId, dtpSonTeslim.Value)))
+            return;
         if (hata != null)
         {
             Uyar(hata);
@@ -568,7 +575,9 @@ public class FrmOdunc : Sayfa
             Uyar("İade edilecek kaydı seçin.");
             return;
         }
-        var hata = OrnekDepo.IadeAl(_seciliOdunc);
+        string? hata = null;
+        if (!Dene(() => hata = OrnekDepo.IadeAl(_seciliOdunc)))
+            return;
         if (hata != null)
         {
             Uyar(hata);

@@ -134,12 +134,22 @@ public class FrmKitaplar : Sayfa
             Text = "Yeni kayıt",
             Dolu = false,
             Location = new Point(752, 556),
-            Size = new Size(340, Tema.ButonYuksekligi)
+            Size = new Size(164, Tema.ButonYuksekligi)
         };
         btnTemizle.Click += (_, _) => Temizle();
+        var btnDetay = new YuvarlakButon
+        {
+            Name = "btnDetay",
+            Text = "Detay",
+            Dolu = false,
+            Location = new Point(928, 556),
+            Size = new Size(164, Tema.ButonYuksekligi)
+        };
+        btnDetay.Click += btnDetay_Click;
         Kagit.Controls.Add(btnKaydet);
         Kagit.Controls.Add(btnSil);
         Kagit.Controls.Add(btnTemizle);
+        Kagit.Controls.Add(btnDetay);
         Ciz();
     }
 
@@ -332,33 +342,37 @@ public class FrmKitaplar : Sayfa
             return;
         }
 
+        var kitap = new KitapKaydi
+        {
+            Id = _seciliId,
+            Ad = ad,
+            Yazar = yazar,
+            Tur = tur,
+            Sayfa = sayfa,
+            Raf = raf,
+            Adet = adet,
+            Isbn = txtIsbn.Text.Trim()
+        };
+        var kaydedildi = Dene(() =>
+        {
+            if (_seciliId == 0)
+                OrnekDepo.EkleKitap(kitap);
+            else
+                OrnekDepo.GuncelleKitap(kitap);
+        });
+        if (kaydedildi)
+            Temizle();
+    }
+
+    private void btnDetay_Click(object? sender, EventArgs e)
+    {
         if (_seciliId == 0)
         {
-            OrnekDepo.EkleKitap(new KitapKaydi
-            {
-                Ad = ad,
-                Yazar = yazar,
-                Tur = tur,
-                Sayfa = sayfa,
-                Raf = raf,
-                Adet = adet,
-                Isbn = txtIsbn.Text.Trim()
-            });
+            Uyar("Detayını görmek için bir kitap seçin.");
+            return;
         }
-        else
-        {
-            var kitap = OrnekDepo.Kitap(_seciliId);
-            kitap.Ad = ad;
-            kitap.Yazar = yazar;
-            kitap.Tur = tur;
-            kitap.Sayfa = sayfa;
-            kitap.Raf = raf;
-            kitap.Adet = adet;
-            kitap.Isbn = txtIsbn.Text.Trim();
-            OrnekDepo.GuncelleKitap(kitap);
-        }
-
-        Temizle();
+        using var detay = new FrmKitapDetay(_seciliId);
+        detay.ShowDialog(this);
     }
 
     private void btnSil_Click(object? sender, EventArgs e)
@@ -370,7 +384,9 @@ public class FrmKitaplar : Sayfa
         }
         if (!Onay("Bu kitabı silmek istiyor musunuz?"))
             return;
-        var hata = OrnekDepo.SilKitap(_seciliId);
+        string? hata = null;
+        if (!Dene(() => hata = OrnekDepo.SilKitap(_seciliId)))
+            return;
         if (hata != null)
         {
             Uyar(hata);
