@@ -13,6 +13,7 @@ public class FrmOgrenciler : Sayfa
     private readonly TextBox txtMail = new();
     private readonly YuvarlakButon btnKaydet = new();
     private readonly Panel pnlKartlar = new();
+    private List<OgrenciKaydi> _bulunan = new();
     private int _seciliId;
 
     public FrmOgrenciler() : base("Üyeler")
@@ -65,6 +66,7 @@ public class FrmOgrenciler : Sayfa
         Kagit.Controls.Add(btnSil);
         Kagit.Controls.Add(btnTemizle);
         KaydiIzle();
+        Ara();
         Ciz();
     }
 
@@ -99,7 +101,11 @@ public class FrmOgrenciler : Sayfa
         txtAra.BackColor = Color.White;
         txtAra.ForeColor = Tema.Yazi;
         txtAra.PlaceholderText = "Ad, soyad, telefon veya e-posta";
-        txtAra.TextChanged += (_, _) => Ciz();
+        txtAra.TextChanged += (_, _) =>
+        {
+            Ara();
+            Ciz();
+        };
         ic.Controls.Add(txtAra);
         cerceve.Controls.Add(ic);
         kart.Controls.Add(cerceve);
@@ -109,7 +115,7 @@ public class FrmOgrenciler : Sayfa
     private void Ciz()
     {
         pnlKartlar.Controls.Clear();
-        var liste = Uyeler().ToList();
+        var liste = _bulunan;
         if (liste.Count == 0)
         {
             pnlKartlar.Controls.Add(new Label
@@ -157,23 +163,9 @@ public class FrmOgrenciler : Sayfa
 
     private static string Bos(string deger) => string.IsNullOrWhiteSpace(deger) ? "—" : deger;
 
-    private IEnumerable<OgrenciKaydi> Uyeler()
+    private void Ara()
     {
-        var aranan = txtAra.Text.Trim();
-        return OrnekDepo.Ogrenciler
-            .Where(o => aranan.Length == 0 || Uyuyor(o, aranan))
-            .OrderBy(o => o.Ad)
-            .ThenBy(o => o.Soyad);
-    }
-
-    private static bool Uyuyor(OgrenciKaydi uye, string aranan)
-    {
-        return uye.Ad.Contains(aranan, StringComparison.CurrentCultureIgnoreCase)
-            || uye.Soyad.Contains(aranan, StringComparison.CurrentCultureIgnoreCase)
-            || uye.AdSoyad.Contains(aranan, StringComparison.CurrentCultureIgnoreCase)
-            || uye.Telefon.Contains(aranan, StringComparison.CurrentCultureIgnoreCase)
-            || uye.Mail.Contains(aranan, StringComparison.CurrentCultureIgnoreCase)
-            || uye.Id.ToString() == aranan;
+        Dene(() => _bulunan = Db.UyeAra(txtAra.Text));
     }
 
     private static Label Metin(string yazi, Font font, int x, int y, int w, int h)
@@ -209,6 +201,7 @@ public class FrmOgrenciler : Sayfa
         txtSoyad.Clear();
         txtTelefon.Clear();
         txtMail.Clear();
+        Ara();
         Ciz();
     }
 
@@ -228,6 +221,13 @@ public class FrmOgrenciler : Sayfa
         if (!MailGecerli(mail))
         {
             Uyar("E-posta adresini kontrol edin.");
+            return;
+        }
+        var ayniNumara = OrnekDepo.TelefonuKullanan(txtTelefon.Text, _seciliId);
+        if (ayniNumara != null)
+        {
+            Uyar($"Bu telefon numarası başka bir üyede kayıtlı: {ayniNumara.AdSoyad}.");
+            txtTelefon.Focus();
             return;
         }
 

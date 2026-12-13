@@ -90,6 +90,22 @@ public static class OrnekDepo
         return null;
     }
 
+    /// <summary>Aynı telefonu kullanan başka bir üye varsa onu döndürür.</summary>
+    public static OgrenciKaydi? TelefonuKullanan(string telefon, int haricId)
+    {
+        var aranan = TelefonSade(telefon);
+        return aranan.Length == 0
+            ? null
+            : Ogrenciler.FirstOrDefault(o => o.Id != haricId && TelefonSade(o.Telefon) == aranan);
+    }
+
+    // "0532 000 10 42", "+90 532 000 10 42" ve "5320001042" aynı numara sayılır.
+    private static string TelefonSade(string telefon)
+    {
+        var rakamlar = string.Concat(telefon.Where(char.IsAsciiDigit));
+        return rakamlar.Length > 10 ? rakamlar[^10..] : rakamlar;
+    }
+
     public static void EkleOgrenci(OgrenciKaydi ogrenci)
     {
         ogrenci.Id = Db.UyeEkle(ogrenci);

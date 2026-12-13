@@ -21,6 +21,7 @@ public class FrmKitaplar : Sayfa
     private readonly Label lblSayfa = new();
     private readonly YuvarlakButon btnOnceki = new();
     private readonly YuvarlakButon btnSonraki = new();
+    private List<KitapKaydi> _bulunan = new();
     private int _seciliId;
     private int _sayfa;
     private const int SayfaBoyu = 6;
@@ -156,12 +157,14 @@ public class FrmKitaplar : Sayfa
         Kagit.Controls.Add(btnSil);
         Kagit.Controls.Add(btnTemizle);
         Kagit.Controls.Add(btnDetay);
+        Ara();
         Ciz();
     }
 
     private void FiltreDegisti()
     {
         _sayfa = 0;
+        Ara();
         Ciz();
     }
 
@@ -171,27 +174,18 @@ public class FrmKitaplar : Sayfa
         Ciz();
     }
 
-    private List<KitapKaydi> Filtreli()
+    private void Ara()
     {
-        var ad = txtKitapAra.Text.Trim();
-        var yazar = txtYazarAra.Text.Trim();
-        var tur = cmbFiltreTur.SelectedItem as string;
-        var raf = cmbFiltreRaf.SelectedItem as string;
-        return OrnekDepo.Kitaplar
-            .Where(k =>
-                (ad.Length == 0 || k.Ad.Contains(ad, StringComparison.CurrentCultureIgnoreCase))
-                && (yazar.Length == 0 || k.Yazar.Contains(yazar, StringComparison.CurrentCultureIgnoreCase))
-                && (string.IsNullOrEmpty(tur) || tur == "Tümü" || k.Tur == tur)
-                && (string.IsNullOrEmpty(raf) || raf == "Tümü" || k.Raf == raf))
-            .OrderBy(k => k.Yazar)
-            .ThenBy(k => k.Ad)
-            .ToList();
+        Dene(() => _bulunan = Db.KitapAra(txtKitapAra.Text, txtYazarAra.Text, Secim(cmbFiltreTur), Secim(cmbFiltreRaf)));
     }
+
+    private static string Secim(ComboBox kutu) =>
+        kutu.SelectedItem is string deger && deger != "Tümü" ? deger : "";
 
     private void Ciz()
     {
         pnlKartlar.Controls.Clear();
-        var liste = Filtreli();
+        var liste = _bulunan;
         var sayfaSayisi = Math.Max(1, (int)Math.Ceiling(liste.Count / (double)SayfaBoyu));
         if (_sayfa >= sayfaSayisi)
             _sayfa = sayfaSayisi - 1;
@@ -303,6 +297,7 @@ public class FrmKitaplar : Sayfa
         cmbRaf.SelectedIndex = -1;
         txtAdet.Clear();
         txtIsbn.Clear();
+        Ara();
         Ciz();
         KaydiIzle();
     }

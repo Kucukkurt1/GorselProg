@@ -47,17 +47,7 @@ public static class Db
         {
             while (oku.Read())
             {
-                kitaplar.Add(new KitapKaydi
-                {
-                    Id = oku.GetInt32(0),
-                    Ad = oku.GetString(1),
-                    Yazar = oku.GetString(2),
-                    Tur = oku.GetString(3),
-                    Sayfa = oku.GetInt32(4),
-                    Raf = oku.GetString(5),
-                    Adet = oku.GetInt32(6),
-                    Isbn = oku.IsDBNull(7) ? "" : oku.GetString(7)
-                });
+                kitaplar.Add(KitapSatiri(oku));
             }
         }
 
@@ -67,14 +57,7 @@ public static class Db
         {
             while (oku.Read())
             {
-                uyeler.Add(new OgrenciKaydi
-                {
-                    Id = oku.GetInt32(0),
-                    Ad = oku.GetString(1),
-                    Soyad = oku.GetString(2),
-                    Telefon = oku.IsDBNull(3) ? "" : oku.GetString(3),
-                    Mail = oku.IsDBNull(4) ? "" : oku.GetString(4)
-                });
+                uyeler.Add(UyeSatiri(oku));
             }
         }
 
@@ -96,6 +79,57 @@ public static class Db
                 });
             }
         }
+    }
+
+    /// <summary>Kitapları ada, yazara, türe ve rafa göre arar. Boş bırakılan ölçüt dikkate alınmaz.</summary>
+    public static List<KitapKaydi> KitapAra(string ad, string yazar, string tur, string raf)
+    {
+        using var db = Ac();
+        // Turkish_CI_AS: büyük/küçük harf ayırmaz, İ/i ve I/ı harflerini Türkçeye göre eşler.
+        using var cmd = new SqlCommand(
+            """
+            SELECT Id, Ad, Yazar, Tur, Sayfa, Raf, Adet, Isbn
+            FROM Kitap
+            WHERE (@Ad = N'' OR Ad COLLATE Turkish_CI_AS LIKE N'%' + @Ad + N'%')
+              AND (@Yazar = N'' OR Yazar COLLATE Turkish_CI_AS LIKE N'%' + @Yazar + N'%')
+              AND (@Tur = N'' OR Tur = @Tur)
+              AND (@Raf = N'' OR Raf = @Raf)
+            ORDER BY Yazar COLLATE Turkish_CI_AS, Ad COLLATE Turkish_CI_AS
+            """,
+            db);
+        cmd.Parameters.AddWithValue("@Ad", LikeMetni(ad));
+        cmd.Parameters.AddWithValue("@Yazar", LikeMetni(yazar));
+        cmd.Parameters.AddWithValue("@Tur", tur);
+        cmd.Parameters.AddWithValue("@Raf", raf);
+        using var oku = cmd.ExecuteReader();
+        var sonuc = new List<KitapKaydi>();
+        while (oku.Read())
+            sonuc.Add(KitapSatiri(oku));
+        return sonuc;
+    }
+
+    /// <summary>Üyeleri ad, soyad, telefon veya e-postaya göre arar. Sayı yazılırsa Id ile de eşler.</summary>
+    public static List<OgrenciKaydi> UyeAra(string aranan)
+    {
+        using var db = Ac();
+        using var cmd = new SqlCommand(
+            """
+            SELECT Id, Ad, Soyad, Telefon, Mail
+            FROM Uye
+            WHERE @Aranan = N''
+               OR (Ad + N' ' + Soyad) COLLATE Turkish_CI_AS LIKE N'%' + @Aranan + N'%'
+               OR Telefon LIKE N'%' + @Aranan + N'%'
+               OR Mail COLLATE Turkish_CI_AS LIKE N'%' + @Aranan + N'%'
+               OR Id = TRY_CONVERT(INT, @Aranan)
+            ORDER BY Ad COLLATE Turkish_CI_AS, Soyad COLLATE Turkish_CI_AS
+            """,
+            db);
+        cmd.Parameters.AddWithValue("@Aranan", LikeMetni(aranan));
+        using var oku = cmd.ExecuteReader();
+        var sonuc = new List<OgrenciKaydi>();
+        while (oku.Read())
+            sonuc.Add(UyeSatiri(oku));
+        return sonuc;
     }
 
     public static int KitapEkle(KitapKaydi kitap)
@@ -228,6 +262,31 @@ public static class Db
 
         tr.Commit();
     }
+
+    // LIKE içinde özel anlamı olan karakterler düz yazı olarak aranır.
+    private static string LikeMetni(string metin) =>
+        metin.Trim().Replace("[", "[[]").Replace("%", "[%]").Replace("_", "[_]");
+
+    private static KitapKaydi KitapSatiri(SqlDataReader oku) => new()
+    {
+        Id = oku.GetInt32(0),
+        Ad = oku.GetString(1),
+        Yazar = oku.GetString(2),
+        Tur = oku.GetString(3),
+        Sayfa = oku.GetInt32(4),
+        Raf = oku.GetString(5),
+        Adet = oku.GetInt32(6),
+        Isbn = oku.IsDBNull(7) ? "" : oku.GetString(7)
+    };
+
+    private static OgrenciKaydi UyeSatiri(SqlDataReader oku) => new()
+    {
+        Id = oku.GetInt32(0),
+        Ad = oku.GetString(1),
+        Soyad = oku.GetString(2),
+        Telefon = oku.IsDBNull(3) ? "" : oku.GetString(3),
+        Mail = oku.IsDBNull(4) ? "" : oku.GetString(4)
+    };
 
     private static SqlConnection Ac()
     {

@@ -77,6 +77,7 @@ Doğrulama (işlem durur, MessageBox Türkçe yazar):
 - Boş kutu (kitap ve üye formunda zorunlu alanlar dolmadan Kaydet butonu açılmaz)
 - Yanlış kullanıcı adı veya şifre
 - Geçersiz e-posta
+- Aynı telefon numarası (boşluk, baştaki 0 ve +90 dikkate alınmadan karşılaştırılır)
 - Stok yok
 - Teslim tarihi bugünden önce
 - Silmeden önce onay sor
@@ -169,7 +170,7 @@ Her form için: ekran görüntüsü, kullanılan kontrol ve neden seçildiği. U
 Kısa SELECT / arama / INSERT / UPDATE / DELETE ve açıklaması. Sorgular `Data/Db.cs` içinde duracak. Bitince gerçek sorgular buraya yazılacak.
 
 - SELECT: görevli doğrulama, kitap, üye ve ödünç listeleri. Pano sayıları ve açık ödünçler bu listelerden C# tarafında hesaplanır.
-- Arama: kitap adı, yazar, tür, raf; üye adı, telefon, e-posta. SQL ile değil, belleğe alınan liste üzerinde LINQ ile yapılır.
+- Arama: kitap adı, yazar, tür, raf; üye adı, telefon, e-posta. Kitaplar ve Üyeler ekranında SQL `LIKE` sorgusuyla yapılır (`Db.KitapAra`, `Db.UyeAra`). Ödünç ve rapor ekranındaki arama belleğe alınan listede yapılır.
 - INSERT: üye, kitap, ödünç (adet düşer).
 - UPDATE: üye, kitap, iade (ceza yazılır, adet artar).
 - DELETE: üye, kitap. Silmeden önce onay. Ödünç kaydı olan kayıt silinmez.
@@ -182,6 +183,8 @@ Kısa SELECT / arama / INSERT / UPDATE / DELETE ve açıklaması. Sorgular `Data
 | Yanlış şifre | Türkçe uyarı, pano açılmaz | "Kullanıcı adı veya şifre hatalı." uyarısı çıktı, pano açılmadı |
 | `gorevli` / `1234` | Pano açılır, giriş gizlenir | Pano açıldı |
 | Geçersiz e-posta ile üye kaydı | Kayıt olmaz, Türkçe uyarı | "E-posta adresini kontrol edin." uyarısı çıktı, üye eklenmedi |
+| Aynı telefonla ikinci üye | Kayıt olmaz, Türkçe uyarı | "Bu telefon numarası başka bir üyede kayıtlı: Elif Yılmaz." uyarısı çıktı, üye eklenmedi |
+| "KIZIL" yazarak kitap arama | Büyük/küçük harf fark etmez | "Kızıl Dosya" bulundu |
 | Adet 0 kitap ödünç | İşlem durur, Türkçe uyarı | "Bu kitabın stokta kopyası yok." uyarısı çıktı |
 | Son teslim bugünden önce | İşlem durur, Türkçe uyarı | "Son teslim tarihi bugünden önce olamaz." uyarısı çıktı |
 | Gecikmeli iade | Ceza = gün × 5, `CezaTL` yazılır, adet artar | 4 gün gecikme için 20 TL yazıldı, adet 0'dan 1'e çıktı |
