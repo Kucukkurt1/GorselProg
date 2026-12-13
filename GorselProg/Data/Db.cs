@@ -1,3 +1,4 @@
+using System.Data;
 using Microsoft.Data.SqlClient;
 
 namespace GorselProg.Data;
@@ -25,6 +26,16 @@ public static class Db
         TablolariKur(db);
         if (Say(db, "Kullanici") == 0)
             OrnekleriYaz(db);
+    }
+
+    public static bool GirisDogru(string kullaniciAdi, string sifre)
+    {
+        using var db = Ac();
+        using var cmd = new SqlCommand(
+            "SELECT Sifre FROM Kullanici WHERE KullaniciAdi = @KullaniciAdi", db);
+        cmd.Parameters.AddWithValue("@KullaniciAdi", kullaniciAdi);
+        // Şifre burada karşılaştırılır; SQL karşılaştırması büyük/küçük harfi ayırmaz.
+        return cmd.ExecuteScalar() is string kayitli && kayitli == sifre;
     }
 
     public static void Oku(List<KitapKaydi> kitaplar, List<OgrenciKaydi> uyeler, List<OduncKaydi> oduncler)
@@ -367,7 +378,8 @@ public static class Db
         cmd.Parameters.AddWithValue("@Kitap", kitap);
         cmd.Parameters.AddWithValue("@Verilis", verilisGun);
         cmd.Parameters.AddWithValue("@Son", sonTeslimGun);
-        cmd.Parameters.AddWithValue("@Iade", (object?)iadeGun ?? DBNull.Value);
+        // Tür açıkça verilmezse NULL değer nvarchar gider ve DATEADD hata verir.
+        cmd.Parameters.Add("@Iade", SqlDbType.Int).Value = (object?)iadeGun ?? DBNull.Value;
         cmd.Parameters.AddWithValue("@Ceza", ceza);
         cmd.ExecuteNonQuery();
     }

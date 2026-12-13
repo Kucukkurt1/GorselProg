@@ -1,4 +1,6 @@
+using GorselProg.Data;
 using GorselProg.UI;
+using Microsoft.Data.SqlClient;
 
 namespace GorselProg.Forms;
 
@@ -236,6 +238,27 @@ public class FrmGiris : Form
                 txtKullanici.Focus();
             else
                 txtSifre.Focus();
+            return;
+        }
+
+        bool dogru;
+        try
+        {
+            dogru = Db.GirisDogru(kullanici, sifre);
+        }
+        catch (SqlException ex)
+        {
+            MessageBox.Show("Veritabanına bağlanılamadı.\n\n" + ex.Message, "Giriş", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return;
+        }
+
+        if (!dogru)
+        {
+            mesaj = "Kullanıcı adı veya şifre hatalı.";
+            lblUyari.Text = mesaj;
+            MessageBox.Show(mesaj, "Giriş", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            txtSifre.Clear();
+            txtSifre.Focus();
             return;
         }
 
