@@ -28,7 +28,9 @@ Renkler tek yerden okunacak (ör. `UI/Tema.cs`). Formların içine hex dağılma
 | Hata | `#8C3A3A` |
 
 - Başlıklar serif (Georgia), gövde Segoe UI.
-- Butonlar yuvarlatılmış, aynı yükseklik, aynı boşluk.
+- Butonlar yuvarlatılmış, aynı yükseklik, aynı boşluk. Her butonda ikon var (`UI/Ikon.cs`, Windows'un "Segoe MDL2 Assets" yazı tipi).
+- Uygulama simgesi: `uygulama.ico` (giriş ekranındaki kitap sırtları).
+- Grafik renkleri: verilen `#1F7A54`, iade edilen `#C08A1E`.
 - Kitaplar kitap kartı, üyeler kişi kartı.
 - Izgara (`DataGridView`) kullanılmıyor. Ödünç listesi ve rapor da kart satırlarıyla gösteriliyor.
 
@@ -44,7 +46,7 @@ Formlar arası geçiş tutarlı olsun. Aynı menü veya geri butonu her sayfada 
 4. `FrmKitapDetay` — kapak bilgisi, yazar, tür, sayfa, raf, adet, ISBN, bu kitabın ödünç geçmişi. `FrmKitaplar` ekranındaki Detay butonuyla açılır.
 5. `FrmOgrenciler` — ekrandaki adı "Üyeler". Arama, kart listesi, ekle / düzenle / sil. E-posta biçimi kontrol edilir.
 6. `FrmOdunc` — üye seç, müsait kitap seç, son teslim tarihi ver. İade: gecikme varsa ceza yaz, kitap stoğunu geri al.
-7. `FrmRapor` — tarih aralığı, kayıt türü ve aramaya göre geçmiş kayıtlar, gün gün özet. Ayrıca üç sayı ve bugünün ödünçlerini gösteren basit grafik. *(Üç sayı ve grafik eksik.)*
+7. `FrmRapor` — tarih aralığı, kayıt türü ve aramaya göre geçmiş kayıtlar, gün gün özet. Üstte üç sayı ve son 7 günde (bugün dahil) verilen ve iade edilen kitapların sütun grafiği.
 
 ## Veritabanı `KutuphaneDb`
 
@@ -79,6 +81,8 @@ Doğrulama (işlem durur, MessageBox Türkçe yazar):
 - Teslim tarihi bugünden önce
 - Silmeden önce onay sor
 
+Bilgilendirme: ekleme, güncelleme, silme, ödünç ve iade başarılı olunca Türkçe mesaj çıkar. İade mesajında ceza tutarı yazar.
+
 ## Kod düzeni
 
 - SQL script: `Database/KutuphaneDb.sql` (CREATE DATABASE, tablolar, örnek veri).
@@ -99,13 +103,12 @@ Her madde ayrı adım. Bir sonraki adıma ancak bir önceki bitince ve onay alı
 5. Üye CRUD. — **Bitti. Ekleme ve silme denendi**
 6. Kitap CRUD ve detay. — **Bitti. Düzenleme ve detay denendi**
 7. Ödünç ve iade. — **Bitti, denendi**
-8. Rapor ve grafik. — **Geçmiş kayıtlar yazıldı. Üç sayı ve grafik eksik**
+8. Rapor ve grafik. — **Bitti, denendi**
 9. Örnek veriyle dene: boş giriş, yanlış şifre, geçersiz e-posta, stok 0, gecikmeli iade. — **Bitti**
 
 Kalan işler:
 
-- `FrmRapor` ekranına üç sayı ve bugünün ödünç grafiğini eklemek.
-- Rapor bölümünü doldurmak.
+- Sunum hazırlığı. Hoca yazılı rapor da istiyorsa aşağıdaki bölümü doldurmak.
 
 ## Raporda hocaya yazılacaklar (uygulama bitince)
 
@@ -159,7 +162,7 @@ Her form için: ekran görüntüsü, kullanılan kontrol ve neden seçildiği. U
 | FrmKitapDetay | Kapak, raf, adet, ödünç geçmişi | Bilgi kartı, geçmiş listesi |
 | FrmOgrenciler | Kart listesi, ekle / düzenle / sil | Kişi kartı, arama kutusu. E-posta kontrolü |
 | FrmOdunc | Ödünç ver ve iade al | Üye ve kitap arama, tarih seçici, açık ödünç kartları |
-| FrmRapor | Geçmiş kayıtlar, üç sayı ve bugünün ödünç grafiği | Tarih seçici, kayıt türü listesi, kayıt kartları. Sayı kartları ve grafik eklenecek |
+| FrmRapor | Geçmiş kayıtlar, üç sayı ve son 7 günün grafiği | Sayı kartları (`OzetKarti`), sütun grafik (`HaftaGrafigi`), tarih seçici, kayıt türü listesi, kayıt kartları |
 
 ### SQL örnekleri
 

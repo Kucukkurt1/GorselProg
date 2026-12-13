@@ -66,6 +66,7 @@ public class FrmOdunc : Sayfa
         {
             Name = "btnOduncVer",
             Text = "Ödünç ver",
+            Ikon = Ikon.OduncVer,
             Location = new Point(772, 488),
             Size = new Size(220, Tema.ButonYuksekligi)
         };
@@ -343,6 +344,7 @@ public class FrmOdunc : Sayfa
         {
             Name = "btnIadeAl",
             Text = "İade al",
+            Ikon = Ikon.IadeAl,
             Location = new Point(772, 488),
             Size = new Size(220, Tema.ButonYuksekligi)
         };
@@ -565,6 +567,8 @@ public class FrmOdunc : Sayfa
             Uyar(hata);
             return;
         }
+        var sonTeslim = dtpSonTeslim.Value.ToString("d MMMM yyyy", new CultureInfo("tr-TR"));
+        Bilgi($"\"{OrnekDepo.Kitap(_kitapId).Ad}\" ödünç verildi.\n\nÜye: {OrnekDepo.Ogrenci(_uyeId).AdSoyad}\nSon teslim: {sonTeslim}");
         Close();
     }
 
@@ -583,6 +587,9 @@ public class FrmOdunc : Sayfa
             Uyar(hata);
             return;
         }
+        var odunc = OrnekDepo.Oduncler.First(o => o.Id == _seciliOdunc);
+        Bilgi($"\"{OrnekDepo.Kitap(odunc.KitapId).Ad}\" iade alındı.\n\n"
+            + (odunc.CezaTL > 0 ? $"Gecikme cezası: {odunc.CezaTL:0} TL" : "Gecikme cezası yok."));
         Close();
     }
 

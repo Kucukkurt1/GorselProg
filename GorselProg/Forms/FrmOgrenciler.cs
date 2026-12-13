@@ -37,6 +37,7 @@ public class FrmOgrenciler : Sayfa
 
         btnKaydet.Name = "btnKaydet";
         btnKaydet.Text = "Kaydet";
+        btnKaydet.Ikon = Ikon.Kaydet;
         btnKaydet.Location = new Point(668, 430);
         btnKaydet.Size = new Size(320, Tema.ButonYuksekligi);
         btnKaydet.Click += btnKaydet_Click;
@@ -44,6 +45,7 @@ public class FrmOgrenciler : Sayfa
         {
             Name = "btnSil",
             Text = "Sil",
+            Ikon = Ikon.Sil,
             Dolu = false,
             Location = new Point(668, 490),
             Size = new Size(152, Tema.ButonYuksekligi)
@@ -53,6 +55,7 @@ public class FrmOgrenciler : Sayfa
         {
             Name = "btnTemizle",
             Text = "Yeni kayıt",
+            Ikon = Ikon.Yeni,
             Dolu = false,
             Location = new Point(836, 490),
             Size = new Size(152, Tema.ButonYuksekligi)
@@ -243,8 +246,11 @@ public class FrmOgrenciler : Sayfa
             else
                 OrnekDepo.GuncelleOgrenci(uye);
         });
-        if (kaydedildi)
-            Temizle();
+        if (!kaydedildi)
+            return;
+        var yeni = _seciliId == 0;
+        Temizle();
+        Bilgi(yeni ? $"{uye.AdSoyad} üye olarak eklendi." : $"{uye.AdSoyad} güncellendi.");
     }
 
     private static bool MailGecerli(string mail)
@@ -274,6 +280,7 @@ public class FrmOgrenciler : Sayfa
             return;
         }
         Temizle();
+        Bilgi("Üye silindi.");
     }
 
     private static Panel Kutu(string etiket, TextBox kutu, int x, int y, bool saltOkunur = false)

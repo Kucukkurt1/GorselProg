@@ -77,12 +77,14 @@ public class FrmKitaplar : Sayfa
 
         btnOnceki.Name = "btnOnceki";
         btnOnceki.Text = "Önceki";
+        btnOnceki.Ikon = Ikon.Onceki;
         btnOnceki.Dolu = false;
         btnOnceki.Location = new Point(28, 572);
         btnOnceki.Size = new Size(120, Tema.ButonYuksekligi);
         btnOnceki.Click += (_, _) => SayfaGit(_sayfa - 1);
         btnSonraki.Name = "btnSonraki";
         btnSonraki.Text = "Sonraki";
+        btnSonraki.Ikon = Ikon.Sonraki;
         btnSonraki.Dolu = false;
         btnSonraki.Location = new Point(608, 572);
         btnSonraki.Size = new Size(120, Tema.ButonYuksekligi);
@@ -109,6 +111,7 @@ public class FrmKitaplar : Sayfa
 
         btnKaydet.Name = "btnKaydet";
         btnKaydet.Text = "Kaydet";
+        btnKaydet.Ikon = Ikon.Kaydet;
         btnKaydet.Location = new Point(752, 500);
         btnKaydet.Size = new Size(164, Tema.ButonYuksekligi);
         btnKaydet.Enabled = false;
@@ -123,6 +126,7 @@ public class FrmKitaplar : Sayfa
         {
             Name = "btnSil",
             Text = "Sil",
+            Ikon = Ikon.Sil,
             Dolu = false,
             Location = new Point(928, 500),
             Size = new Size(164, Tema.ButonYuksekligi)
@@ -132,6 +136,7 @@ public class FrmKitaplar : Sayfa
         {
             Name = "btnTemizle",
             Text = "Yeni kayıt",
+            Ikon = Ikon.Yeni,
             Dolu = false,
             Location = new Point(752, 556),
             Size = new Size(164, Tema.ButonYuksekligi)
@@ -141,6 +146,7 @@ public class FrmKitaplar : Sayfa
         {
             Name = "btnDetay",
             Text = "Detay",
+            Ikon = Ikon.Detay,
             Dolu = false,
             Location = new Point(928, 556),
             Size = new Size(164, Tema.ButonYuksekligi)
@@ -360,8 +366,11 @@ public class FrmKitaplar : Sayfa
             else
                 OrnekDepo.GuncelleKitap(kitap);
         });
-        if (kaydedildi)
-            Temizle();
+        if (!kaydedildi)
+            return;
+        var yeni = _seciliId == 0;
+        Temizle();
+        Bilgi(yeni ? $"\"{kitap.Ad}\" eklendi." : $"\"{kitap.Ad}\" güncellendi.");
     }
 
     private void btnDetay_Click(object? sender, EventArgs e)
@@ -393,6 +402,7 @@ public class FrmKitaplar : Sayfa
             return;
         }
         Temizle();
+        Bilgi("Kitap silindi.");
     }
 
     private static readonly string[] Turler =

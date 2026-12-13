@@ -33,6 +33,7 @@ public class FrmRapor : Sayfa
             }
         }
 
+        OzetleriEkle();
         Kagit.Controls.Add(Filtre());
 
         Kagit.Controls.Add(new Label
@@ -41,12 +42,12 @@ public class FrmRapor : Sayfa
             Font = Tema.GovdeKalın,
             ForeColor = Tema.Yazi,
             BackColor = Tema.Kagit,
-            Location = new Point(28, 188),
+            Location = new Point(28, 308),
             Size = new Size(330, 28)
         });
 
-        pnlGunler.Location = new Point(28, 228);
-        pnlGunler.Size = new Size(330, 404);
+        pnlGunler.Location = new Point(28, 340);
+        pnlGunler.Size = new Size(330, 292);
         pnlGunler.AutoScroll = true;
         pnlGunler.BackColor = Tema.Kagit;
         Kagit.Controls.Add(pnlGunler);
@@ -54,12 +55,12 @@ public class FrmRapor : Sayfa
         lblKayitBaslik.Font = Tema.GovdeKalın;
         lblKayitBaslik.ForeColor = Tema.Yazi;
         lblKayitBaslik.BackColor = Tema.Kagit;
-        lblKayitBaslik.Location = new Point(374, 188);
+        lblKayitBaslik.Location = new Point(374, 308);
         lblKayitBaslik.Size = new Size(722, 28);
         Kagit.Controls.Add(lblKayitBaslik);
 
-        pnlKayitlar.Location = new Point(374, 228);
-        pnlKayitlar.Size = new Size(722, 404);
+        pnlKayitlar.Location = new Point(374, 340);
+        pnlKayitlar.Size = new Size(722, 292);
         pnlKayitlar.AutoScroll = true;
         pnlKayitlar.BackColor = Tema.Kagit;
         Kagit.Controls.Add(pnlKayitlar);
@@ -67,19 +68,41 @@ public class FrmRapor : Sayfa
         Ciz();
     }
 
+    private void OzetleriEkle()
+    {
+        Kagit.Controls.Add(new OzetKarti("Bugün ödünç verilen", Ikon.AcikKitap, Tema.Yazi, new Rectangle(28, 56, 168, 160))
+        {
+            Deger = OrnekDepo.BugunOduncSayisi.ToString(Tr)
+        });
+        Kagit.Controls.Add(new OzetKarti("Bugün tahsil edilen ceza", Ikon.Ceza, Tema.Yazi, new Rectangle(208, 56, 168, 160))
+        {
+            Deger = $"{OrnekDepo.BugunCeza:0} TL"
+        });
+        Kagit.Controls.Add(new OzetKarti("Şu an geciken ödünç", Ikon.Uyari, Tema.Hata, new Rectangle(388, 56, 168, 160))
+        {
+            Deger = OrnekDepo.GecikenSayisi.ToString(Tr)
+        });
+        var grafik = new HaftaGrafigi
+        {
+            Location = new Point(568, 56),
+            Size = new Size(528, 160)
+        };
+        grafik.Goster(OrnekDepo.SonGunler(7));
+        Kagit.Controls.Add(grafik);
+    }
+
     private Panel Filtre()
     {
         var kart = new Panel
         {
-            Location = new Point(28, 56),
-            Size = new Size(1068, 120),
+            Location = new Point(28, 228),
+            Size = new Size(1068, 72),
             BackColor = Color.White
         };
-        kart.Controls.Add(Baslik("Geçmiş kayıtlar", 16, 12));
-        kart.Controls.Add(Tarih("Başlangıç", dtpBas, 16, 48));
-        kart.Controls.Add(Tarih("Bitiş", dtpBit, 230, 48));
-        kart.Controls.Add(Liste("Kayıt", cmbTur, 444, 48));
-        kart.Controls.Add(Arama(658, 48));
+        kart.Controls.Add(Tarih("Başlangıç", dtpBas, 16, 8));
+        kart.Controls.Add(Tarih("Bitiş", dtpBit, 230, 8));
+        kart.Controls.Add(Liste("Kayıt", cmbTur, 444, 8));
+        kart.Controls.Add(Arama(658, 8));
 
         dtpBas.Value = DateTime.Today.AddDays(-30);
         dtpBit.Value = DateTime.Today;
@@ -304,18 +327,6 @@ public class FrmRapor : Sayfa
         };
     }
 
-    private static Label Baslik(string metin, int x, int y)
-    {
-        return new Label
-        {
-            Text = metin,
-            Font = Tema.GovdeKalın,
-            ForeColor = Tema.Yazi,
-            BackColor = Color.White,
-            Location = new Point(x, y),
-            Size = new Size(300, 22)
-        };
-    }
 
     private static Panel Tarih(string etiket, DateTimePicker kutu, int x, int y)
     {

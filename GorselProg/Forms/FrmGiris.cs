@@ -27,6 +27,7 @@ public class FrmGiris : Form
     private void HazirlaPencere()
     {
         Text = "Kütüphane — Görevli girişi";
+        Icon = Tema.Simge;
         Font = Tema.Govde;
         BackColor = Tema.Zemin;
         FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -153,6 +154,7 @@ public class FrmGiris : Form
 
         btnGiris.Name = "btnGiris";
         btnGiris.Text = "Giriş yap";
+        btnGiris.Ikon = Ikon.Kisi;
         btnGiris.Location = new Point(x, 390);
         btnGiris.Size = new Size(genislik, Tema.ButonYuksekligi);
         btnGiris.Click += btnGiris_Click;

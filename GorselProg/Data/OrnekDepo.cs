@@ -55,6 +55,13 @@ public static class OrnekDepo
     public static decimal BugunCeza => Oduncler.Where(o => o.Iade?.Date == DateTime.Today).Sum(o => o.CezaTL);
     public static int GecikenSayisi => Oduncler.Count(o => o.GecenGun > 0);
 
+    /// <summary>Bugün dahil son günlerde verilen ve iade edilen kitap sayıları, eskiden yeniye.</summary>
+    public static List<(DateTime Gun, int Verilen, int Iade)> SonGunler(int gunSayisi) =>
+        Enumerable.Range(0, gunSayisi)
+            .Select(i => DateTime.Today.AddDays(i - gunSayisi + 1))
+            .Select(gun => (gun, Oduncler.Count(o => o.Verilis.Date == gun), Oduncler.Count(o => o.Iade?.Date == gun)))
+            .ToList();
+
     public static IEnumerable<OduncKaydi> AcikOduncler() => Oduncler.Where(o => o.Acik).OrderBy(o => o.Id);
     public static IEnumerable<OduncKaydi> BugununOduncleri() => Oduncler.Where(o => o.Verilis.Date == DateTime.Today);
 

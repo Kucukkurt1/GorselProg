@@ -13,6 +13,9 @@ public static class Tema
     public static readonly Color ButonTaban = ColorTranslator.FromHtml("#C4A04A");
     public static readonly Color Yazi = ColorTranslator.FromHtml("#2C2416");
     public static readonly Color Hata = ColorTranslator.FromHtml("#8C3A3A");
+    public static readonly Color GrafikVerilen = ColorTranslator.FromHtml("#1F7A54");
+    public static readonly Color GrafikIade = ColorTranslator.FromHtml("#C08A1E");
+    public static readonly Color Cizgi = ColorTranslator.FromHtml("#D9D2C3");
 
     public static readonly Font Sayi = new("Segoe UI", 28f, FontStyle.Regular, GraphicsUnit.Point);
     public static readonly Font Saat = new("Segoe UI", 18f, FontStyle.Regular, GraphicsUnit.Point);
@@ -21,6 +24,12 @@ public static class Tema
     public static readonly Font Govde = new("Segoe UI", 11f, FontStyle.Regular, GraphicsUnit.Point);
     public static readonly Font GovdeKalın = new("Segoe UI", 11f, FontStyle.Bold, GraphicsUnit.Point);
     public static readonly Font GovdeKucuk = new("Segoe UI", 9.5f, FontStyle.Regular, GraphicsUnit.Point);
+
+    public static readonly Font GovdeKucukKalin = new("Segoe UI", 9.5f, FontStyle.Bold, GraphicsUnit.Point);
+    public static readonly Font IkonKucuk = new("Segoe MDL2 Assets", 12f, FontStyle.Regular, GraphicsUnit.Point);
+    public static readonly Font IkonBuyuk = new("Segoe MDL2 Assets", 17f, FontStyle.Regular, GraphicsUnit.Point);
+
+    public static readonly Icon Simge = new(typeof(Tema).Assembly.GetManifestResourceStream("uygulama.ico")!);
 
     public const int ButonYuksekligi = 44;
     public const int ButonYaricap = 10;

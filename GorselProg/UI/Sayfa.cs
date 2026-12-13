@@ -9,6 +9,7 @@ public class Sayfa : Form
     protected Sayfa(string ad)
     {
         Text = "Kütüphane — " + ad;
+        Icon = Tema.Simge;
         Font = Tema.Govde;
         BackColor = Tema.Zemin;
         FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -39,6 +40,7 @@ public class Sayfa : Form
         {
             Name = "btnGeri",
             Text = "Geri",
+            Ikon = Ikon.Geri,
             Size = new Size(120, Tema.ButonYuksekligi),
             Location = new Point(904, 4)
         };
@@ -68,6 +70,11 @@ public class Sayfa : Form
     protected static void Uyar(string mesaj)
     {
         MessageBox.Show(mesaj, "Kütüphane", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+    }
+
+    protected static void Bilgi(string mesaj)
+    {
+        MessageBox.Show(mesaj, "Kütüphane", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
     /// <summary>Veritabanı işlemini çalıştırır. Hata olursa uyarı gösterir ve false döner.</summary>

@@ -6,9 +6,9 @@ namespace GorselProg.Forms;
 
 public class FrmPano : Form
 {
-    private readonly Label lblBugunOdunc = new();
-    private readonly Label lblBugunCeza = new();
-    private readonly Label lblGeciken = new();
+    private readonly OzetKarti krtBugunOdunc = new("Bugün ödünç verilen kitap", Ikon.AcikKitap, Tema.Yazi, new Rectangle(28, 64, 320, 108));
+    private readonly OzetKarti krtBugunCeza = new("Bugün tahsil edilen ceza", Ikon.Ceza, Tema.Yazi, new Rectangle(364, 64, 320, 108));
+    private readonly OzetKarti krtGeciken = new("Şu an geciken ödünç", Ikon.Uyari, Tema.Hata, new Rectangle(700, 64, 320, 108));
     private readonly Label lblSaat = new();
     private readonly Label lblTarih = new();
     private readonly Panel pnlOdunc = new();
@@ -18,6 +18,7 @@ public class FrmPano : Form
     public FrmPano()
     {
         Text = "Kütüphane — Pano";
+        Icon = Tema.Simge;
         Font = Tema.Govde;
         BackColor = Tema.Zemin;
         FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -73,6 +74,7 @@ public class FrmPano : Form
         {
             Name = "btnCikis",
             Text = "Çıkış",
+            Ikon = Ikon.Cikis,
             Size = new Size(120, Tema.ButonYuksekligi),
             Location = new Point(928, 4)
         };
@@ -118,9 +120,9 @@ public class FrmPano : Form
         kagit.Controls.Add(lblSaat);
         kagit.Controls.Add(lblTarih);
 
-        kagit.Controls.Add(OlcutKarti(lblBugunOdunc, "Bugün ödünç verilen kitap", Tema.Yazi, 28));
-        kagit.Controls.Add(OlcutKarti(lblBugunCeza, "Bugün tahsil edilen ceza", Tema.Yazi, 364));
-        kagit.Controls.Add(OlcutKarti(lblGeciken, "Şu an geciken ödünç", Tema.Hata, 700));
+        kagit.Controls.Add(krtBugunOdunc);
+        kagit.Controls.Add(krtBugunCeza);
+        kagit.Controls.Add(krtGeciken);
         kagit.Controls.Add(OduncAlani());
         kagit.Controls.Add(Islemler());
         return kagit;
@@ -135,37 +137,9 @@ public class FrmPano : Form
 
     private void OlcutleriYaz()
     {
-        lblBugunOdunc.Text = OrnekDepo.BugunOduncSayisi.ToString();
-        lblBugunCeza.Text = $"{OrnekDepo.BugunCeza:0} TL";
-        lblGeciken.Text = OrnekDepo.GecikenSayisi.ToString();
-    }
-
-    private static Panel OlcutKarti(Label sayi, string aciklama, Color renk, int x)
-    {
-        var kart = new Panel
-        {
-            Location = new Point(x, 64),
-            Size = new Size(320, 108),
-            BackColor = Color.White
-        };
-        kart.Controls.Add(new Label
-        {
-            Text = aciklama,
-            Font = Tema.GovdeKucuk,
-            ForeColor = Tema.Yazi,
-            BackColor = Color.White,
-            AutoSize = false,
-            Location = new Point(20, 16),
-            Size = new Size(280, 32)
-        });
-        sayi.Font = Tema.Sayi;
-        sayi.ForeColor = renk;
-        sayi.BackColor = Color.White;
-        sayi.AutoSize = false;
-        sayi.Location = new Point(18, 48);
-        sayi.Size = new Size(280, 46);
-        kart.Controls.Add(sayi);
-        return kart;
+        krtBugunOdunc.Deger = OrnekDepo.BugunOduncSayisi.ToString();
+        krtBugunCeza.Deger = $"{OrnekDepo.BugunCeza:0} TL";
+        krtGeciken.Deger = OrnekDepo.GecikenSayisi.ToString();
     }
 
     private Panel OduncAlani()
@@ -212,13 +186,13 @@ public class FrmPano : Form
         };
         kolon.Controls.Add(Baslik("Hızlı işlemler", 0));
 
-        var islemler = new (string Ad, string Yazi, bool Dolu, Func<Form> Ac)[]
+        var islemler = new (string Ad, string Yazi, string Simge, bool Dolu, Func<Form> Ac)[]
         {
-            ("btnOduncVer", "Ödünç ver", true, () => new FrmOdunc(false)),
-            ("btnIadeAl", "İade al", false, () => new FrmOdunc(true)),
-            ("btnKitaplar", "Kitaplar", false, () => new FrmKitaplar()),
-            ("btnOgrenciler", "Üyeler", false, () => new FrmOgrenciler()),
-            ("btnRapor", "Rapor", false, () => new FrmRapor())
+            ("btnOduncVer", "Ödünç ver", Ikon.OduncVer, true, () => new FrmOdunc(false)),
+            ("btnIadeAl", "İade al", Ikon.IadeAl, false, () => new FrmOdunc(true)),
+            ("btnKitaplar", "Kitaplar", Ikon.Kitaplar, false, () => new FrmKitaplar()),
+            ("btnOgrenciler", "Üyeler", Ikon.Uyeler, false, () => new FrmOgrenciler()),
+            ("btnRapor", "Rapor", Ikon.Rapor, false, () => new FrmRapor())
         };
         for (int i = 0; i < islemler.Length; i++)
         {
@@ -227,6 +201,7 @@ public class FrmPano : Form
             {
                 Name = islem.Ad,
                 Text = islem.Yazi,
+                Ikon = islem.Simge,
                 Dolu = islem.Dolu,
                 Location = new Point(0, 40 + i * (Tema.ButonYuksekligi + Tema.Bosluk)),
                 Size = new Size(336, Tema.ButonYuksekligi)

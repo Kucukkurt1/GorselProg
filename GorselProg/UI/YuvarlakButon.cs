@@ -5,6 +5,18 @@ public class YuvarlakButon : Button
     private bool _ustunde;
     private bool _basili;
     private bool _dolu = true;
+    private string _ikon = "";
+
+    /// <summary>Yazının solunda çizilen ikon. Boşsa yalnızca yazı görünür.</summary>
+    public string Ikon
+    {
+        get => _ikon;
+        set
+        {
+            _ikon = value;
+            Invalidate();
+        }
+    }
 
     public bool Dolu
     {
@@ -86,6 +98,19 @@ public class YuvarlakButon : Button
 
         var yaziAlani = new Rectangle(8, 0, Width - 16, Height - 4);
         var yazi = Enabled ? Tema.Yazi : Color.FromArgb(160, Tema.Yazi);
+        if (_ikon.Length > 0)
+        {
+            const int ikonGenisligi = 22;
+            const int ara = 6;
+            int yaziGenisligi = TextRenderer.MeasureText(g, Text, Font, Size.Empty, TextFormatFlags.NoPadding).Width;
+            int sol = Math.Max(6, (Width - ikonGenisligi - ara - yaziGenisligi) / 2);
+            TextRenderer.DrawText(g, _ikon, Tema.IkonKucuk, new Rectangle(sol, 1, ikonGenisligi, Height - 4), yazi,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, Text, Font, new Rectangle(sol + ikonGenisligi + ara, 0, Width - sol - ikonGenisligi - ara - 4, Height - 4), yazi,
+                TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis);
+            return;
+        }
+
         TextRenderer.DrawText(
             g,
             Text,
