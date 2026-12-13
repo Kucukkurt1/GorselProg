@@ -61,7 +61,7 @@ Tablolar:
 - `Kitap`: Id INT PK IDENTITY, Ad NVARCHAR(150) NOT NULL, Yazar NVARCHAR(100) NOT NULL, Tur NVARCHAR(40) NOT NULL, Sayfa INT NOT NULL, Raf NVARCHAR(20) NOT NULL, Adet INT NOT NULL, Isbn NVARCHAR(20) NULL
 - `Odunc`: Id INT PK IDENTITY, UyeId INT NOT NULL FK → Uye(Id), KitapId INT NOT NULL FK → Kitap(Id), VerilisTarihi DATE NOT NULL, SonTeslim DATE NOT NULL, IadeTarihi DATE NULL, CezaTL DECIMAL(10,2) NOT NULL DEFAULT 0
 
-İlk görevli: kullanıcı `gorevli`, şifre `1234`. Örnek veri: 6 üye, 19 kitap, 12 ödünç. Veritabanı boşsa program tabloları ve örnek veriyi ilk açılışta kendisi oluşturur.
+İlk görevli: kullanıcı `gorevli`, şifre `1234`. Örnek veri: 14 üye, 31 kitap, 40 ödünç. Veritabanı boşsa program tabloları ve örnek veriyi ilk açılışta kendisi oluşturur.
 
 İş kuralları:
 

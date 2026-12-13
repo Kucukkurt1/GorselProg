@@ -55,7 +55,15 @@ INSERT INTO Uye (Ad, Soyad, Telefon, Mail) VALUES
     (N'Zeynep', N'Demir', N'532 000 11 04', N'zeynep.demir@posta.com'),
     (N'Mert', N'Kaya', N'532 000 12 08', N'mert.kaya@posta.com'),
     (N'Ayşe', N'Koç', N'533 214 44 10', N'ayse.koc@posta.com'),
-    (N'Deniz', N'Şahin', N'535 778 19 20', N'deniz.sahin@posta.com');
+    (N'Deniz', N'Şahin', N'535 778 19 20', N'deniz.sahin@posta.com'),
+    (N'Ali', N'Çelik', N'536 000 14 21', N'ali.celik@posta.com'),
+    (N'Fatma', N'Arslan', N'537 000 15 32', N'fatma.arslan@posta.com'),
+    (N'Burak', N'Doğan', N'538 000 16 43', N'burak.dogan@posta.com'),
+    (N'Selin', N'Yıldız', N'539 000 17 54', N'selin.yildiz@posta.com'),
+    (N'Emre', N'Öztürk', N'541 000 18 65', N'emre.ozturk@posta.com'),
+    (N'Merve', N'Aksoy', N'542 000 19 76', N'merve.aksoy@posta.com'),
+    (N'Can', N'Polat', N'543 000 20 87', N'can.polat@posta.com'),
+    (N'İrem', N'Güneş', N'544 000 21 98', N'irem.gunes@posta.com');
 
 INSERT INTO Kitap (Ad, Yazar, Tur, Sayfa, Raf, Adet, Isbn) VALUES
     (N'Suç ve Ceza', N'Fyodor Dostoyevski', N'Roman', 687, N'A-12', 2, N'9789750719387'),
@@ -76,7 +84,19 @@ INSERT INTO Kitap (Ad, Yazar, Tur, Sayfa, Raf, Adet, Isbn) VALUES
     (N'Küçük Prens', N'Antoine de Saint-Exupéry', N'Çocuk', 96, N'C-03', 3, N'9789750738609'),
     (N'Steve Jobs', N'Walter Isaacson', N'Biyografi', 592, N'D-01', 1, N'9789750819786'),
     (N'Doğu Ekspresinde Cinayet', N'Agatha Christie', N'Polisiye', 274, N'B-11', 2, N'9789752101234'),
-    (N'Ve Sonra Hiç Kalmadı', N'Agatha Christie', N'Polisiye', 256, N'A-12', 1, N'9789752102988');
+    (N'Ve Sonra Hiç Kalmadı', N'Agatha Christie', N'Polisiye', 256, N'A-12', 1, N'9789752102988'),
+    (N'Çalıkuşu', N'Reşat Nuri Güntekin', N'Roman', 544, N'A-04', 1, NULL),
+    (N'Aşk-ı Memnu', N'Halit Ziya Uşaklıgil', N'Roman', 520, N'A-05', 2, NULL),
+    (N'Kuyucaklı Yusuf', N'Sabahattin Ali', N'Roman', 220, N'C-03', 1, NULL),
+    (N'1984', N'George Orwell', N'Roman', 352, N'C-08', 2, NULL),
+    (N'Hayvan Çiftliği', N'George Orwell', N'Roman', 152, N'C-08', 3, NULL),
+    (N'Sefiller', N'Victor Hugo', N'Roman', 1200, N'D-06', 0, NULL),
+    (N'Dönüşüm', N'Franz Kafka', N'Öykü', 104, N'B-02', 2, NULL),
+    (N'Şeker Portakalı', N'José Mauro de Vasconcelos', N'Çocuk', 184, N'C-03', 1, NULL),
+    (N'Otuz Beş Yaş', N'Cahit Sıtkı Tarancı', N'Şiir', 240, N'A-02', 2, NULL),
+    (N'Denemeler', N'Montaigne', N'Deneme', 304, N'B-08', 1, NULL),
+    (N'Kızıl Dosya', N'Arthur Conan Doyle', N'Polisiye', 176, N'B-11', 1, NULL),
+    (N'Kozmos', N'Carl Sagan', N'Bilim', 384, N'B-08', 1, NULL);
 GO
 
 INSERT INTO Odunc (UyeId, KitapId, VerilisTarihi, SonTeslim, IadeTarihi, CezaTL)
@@ -94,7 +114,35 @@ FROM (VALUES
     (N'Kerem', N'Aydın', N'Doğu Ekspresinde Cinayet', -11, -4, -5, 0),
     (N'Zeynep', N'Demir', N'Küçük Prens', -11, -6, -3, 15),
     (N'Ayşe', N'Koç', N'Nutuk', -9, -2, -1, 5),
-    (N'Deniz', N'Şahin', N'Devlet', -5, 1, -1, 0)
+    (N'Deniz', N'Şahin', N'Devlet', -5, 1, -1, 0),
+    (N'Ali', N'Çelik', N'Suç ve Ceza', -28, -21, -20, 5),
+    (N'Selin', N'Yıldız', N'Kürk Mantolu Madonna', -26, -19, -19, 0),
+    (N'Burak', N'Doğan', N'İnce Memed', -25, -18, -20, 0),
+    (N'Can', N'Polat', N'Simyacı', -24, -17, -15, 10),
+    (N'İrem', N'Güneş', N'Üvercinka', -22, -15, -16, 0),
+    (N'Merve', N'Aksoy', N'Ve Sonra Hiç Kalmadı', -20, -13, -14, 0),
+    (N'Emre', N'Öztürk', N'Saatleri Ayarlama Enstitüsü', -15, -8, -6, 10),
+    (N'Burak', N'Doğan', N'Sefiller', -14, -7, NULL, 0),
+    (N'Fatma', N'Arslan', N'Zamanın Kısa Tarihi', -13, -6, -5, 5),
+    (N'Ali', N'Çelik', N'Denemeler', -12, -5, 0, 25),
+    (N'Fatma', N'Arslan', N'Tehlikeli Oyunlar', -12, -5, NULL, 0),
+    (N'Merve', N'Aksoy', N'Günlerin Getirdiği', -11, -4, -4, 0),
+    (N'Selin', N'Yıldız', N'Otuz Beş Yaş', -10, -3, 0, 15),
+    (N'Can', N'Polat', N'Steve Jobs', -9, 1, 0, 0),
+    (N'İrem', N'Güneş', N'Kızıl Dosya', -9, -2, NULL, 0),
+    (N'Merve', N'Aksoy', N'Semaver', -6, 1, -3, 0),
+    (N'Can', N'Polat', N'Tutunamayanlar', -6, 1, NULL, 0),
+    (N'Emre', N'Öztürk', N'Nutuk', -5, 2, -2, 0),
+    (N'Selin', N'Yıldız', N'Hayvan Çiftliği', -4, 3, -1, 0),
+    (N'İrem', N'Güneş', N'Küçük Prens', -3, 4, NULL, 0),
+    (N'Can', N'Polat', N'Dönüşüm', -3, 4, NULL, 0),
+    (N'Ali', N'Çelik', N'Safahat', -3, 4, -1, 0),
+    (N'Merve', N'Aksoy', N'Kuyucaklı Yusuf', -2, 5, NULL, 0),
+    (N'Fatma', N'Arslan', N'Çalıkuşu', -1, 6, NULL, 0),
+    (N'Burak', N'Doğan', N'Devlet', -1, 6, NULL, 0),
+    (N'Ali', N'Çelik', N'1984', 0, 7, NULL, 0),
+    (N'Selin', N'Yıldız', N'Şeker Portakalı', 0, 10, NULL, 0),
+    (N'Emre', N'Öztürk', N'Kozmos', 0, 7, NULL, 0)
 ) AS v(Ad, Soyad, Kitap, Verilis, Son, Iade, Ceza)
 INNER JOIN Uye u ON u.Ad = v.Ad AND u.Soyad = v.Soyad
 INNER JOIN Kitap k ON k.Ad = v.Kitap;

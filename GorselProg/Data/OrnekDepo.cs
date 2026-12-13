@@ -62,7 +62,7 @@ public static class OrnekDepo
             .Select(gun => (gun, Oduncler.Count(o => o.Verilis.Date == gun), Oduncler.Count(o => o.Iade?.Date == gun)))
             .ToList();
 
-    public static IEnumerable<OduncKaydi> AcikOduncler() => Oduncler.Where(o => o.Acik).OrderBy(o => o.Id);
+    public static IEnumerable<OduncKaydi> AcikOduncler() => Oduncler.Where(o => o.Acik).OrderBy(o => o.SonTeslim).ThenBy(o => o.Id);
     public static IEnumerable<OduncKaydi> BugununOduncleri() => Oduncler.Where(o => o.Verilis.Date == DateTime.Today);
 
     public static OgrenciKaydi Ogrenci(int id) => Ogrenciler.First(o => o.Id == id);

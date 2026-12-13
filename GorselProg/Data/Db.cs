@@ -296,6 +296,14 @@ public static class Db
         Uye(db, tr, "Mert", "Kaya", "532 000 12 08", "mert.kaya@posta.com");
         Uye(db, tr, "Ayşe", "Koç", "533 214 44 10", "ayse.koc@posta.com");
         Uye(db, tr, "Deniz", "Şahin", "535 778 19 20", "deniz.sahin@posta.com");
+        Uye(db, tr, "Ali", "Çelik", "536 000 14 21", "ali.celik@posta.com");
+        Uye(db, tr, "Fatma", "Arslan", "537 000 15 32", "fatma.arslan@posta.com");
+        Uye(db, tr, "Burak", "Doğan", "538 000 16 43", "burak.dogan@posta.com");
+        Uye(db, tr, "Selin", "Yıldız", "539 000 17 54", "selin.yildiz@posta.com");
+        Uye(db, tr, "Emre", "Öztürk", "541 000 18 65", "emre.ozturk@posta.com");
+        Uye(db, tr, "Merve", "Aksoy", "542 000 19 76", "merve.aksoy@posta.com");
+        Uye(db, tr, "Can", "Polat", "543 000 20 87", "can.polat@posta.com");
+        Uye(db, tr, "İrem", "Güneş", "544 000 21 98", "irem.gunes@posta.com");
 
         Kitap(db, tr, "Suç ve Ceza", "Fyodor Dostoyevski", "Roman", 687, "A-12", 2, "9789750719387");
         Kitap(db, tr, "Tutunamayanlar", "Oğuz Atay", "Roman", 724, "A-04", 2, "9789754700114");
@@ -316,6 +324,18 @@ public static class Db
         Kitap(db, tr, "Steve Jobs", "Walter Isaacson", "Biyografi", 592, "D-01", 1, "9789750819786");
         Kitap(db, tr, "Doğu Ekspresinde Cinayet", "Agatha Christie", "Polisiye", 274, "B-11", 2, "9789752101234");
         Kitap(db, tr, "Ve Sonra Hiç Kalmadı", "Agatha Christie", "Polisiye", 256, "A-12", 1, "9789752102988");
+        Kitap(db, tr, "Çalıkuşu", "Reşat Nuri Güntekin", "Roman", 544, "A-04", 1, null);
+        Kitap(db, tr, "Aşk-ı Memnu", "Halit Ziya Uşaklıgil", "Roman", 520, "A-05", 2, null);
+        Kitap(db, tr, "Kuyucaklı Yusuf", "Sabahattin Ali", "Roman", 220, "C-03", 1, null);
+        Kitap(db, tr, "1984", "George Orwell", "Roman", 352, "C-08", 2, null);
+        Kitap(db, tr, "Hayvan Çiftliği", "George Orwell", "Roman", 152, "C-08", 3, null);
+        Kitap(db, tr, "Sefiller", "Victor Hugo", "Roman", 1200, "D-06", 0, null);
+        Kitap(db, tr, "Dönüşüm", "Franz Kafka", "Öykü", 104, "B-02", 2, null);
+        Kitap(db, tr, "Şeker Portakalı", "José Mauro de Vasconcelos", "Çocuk", 184, "C-03", 1, null);
+        Kitap(db, tr, "Otuz Beş Yaş", "Cahit Sıtkı Tarancı", "Şiir", 240, "A-02", 2, null);
+        Kitap(db, tr, "Denemeler", "Montaigne", "Deneme", 304, "B-08", 1, null);
+        Kitap(db, tr, "Kızıl Dosya", "Arthur Conan Doyle", "Polisiye", 176, "B-11", 1, null);
+        Kitap(db, tr, "Kozmos", "Carl Sagan", "Bilim", 384, "B-08", 1, null);
 
         Odunc(db, tr, "Elif", "Yılmaz", "Suç ve Ceza", 0, 8, null, 0);
         Odunc(db, tr, "Kerem", "Aydın", "Simyacı", -10, -4, null, 0);
@@ -329,6 +349,34 @@ public static class Db
         Odunc(db, tr, "Zeynep", "Demir", "Küçük Prens", -11, -6, -3, 15);
         Odunc(db, tr, "Ayşe", "Koç", "Nutuk", -9, -2, -1, 5);
         Odunc(db, tr, "Deniz", "Şahin", "Devlet", -5, 1, -1, 0);
+        Odunc(db, tr, "Ali", "Çelik", "Suç ve Ceza", -28, -21, -20, 5);
+        Odunc(db, tr, "Selin", "Yıldız", "Kürk Mantolu Madonna", -26, -19, -19, 0);
+        Odunc(db, tr, "Burak", "Doğan", "İnce Memed", -25, -18, -20, 0);
+        Odunc(db, tr, "Can", "Polat", "Simyacı", -24, -17, -15, 10);
+        Odunc(db, tr, "İrem", "Güneş", "Üvercinka", -22, -15, -16, 0);
+        Odunc(db, tr, "Merve", "Aksoy", "Ve Sonra Hiç Kalmadı", -20, -13, -14, 0);
+        Odunc(db, tr, "Emre", "Öztürk", "Saatleri Ayarlama Enstitüsü", -15, -8, -6, 10);
+        Odunc(db, tr, "Burak", "Doğan", "Sefiller", -14, -7, null, 0);
+        Odunc(db, tr, "Fatma", "Arslan", "Zamanın Kısa Tarihi", -13, -6, -5, 5);
+        Odunc(db, tr, "Ali", "Çelik", "Denemeler", -12, -5, 0, 25);
+        Odunc(db, tr, "Fatma", "Arslan", "Tehlikeli Oyunlar", -12, -5, null, 0);
+        Odunc(db, tr, "Merve", "Aksoy", "Günlerin Getirdiği", -11, -4, -4, 0);
+        Odunc(db, tr, "Selin", "Yıldız", "Otuz Beş Yaş", -10, -3, 0, 15);
+        Odunc(db, tr, "Can", "Polat", "Steve Jobs", -9, 1, 0, 0);
+        Odunc(db, tr, "İrem", "Güneş", "Kızıl Dosya", -9, -2, null, 0);
+        Odunc(db, tr, "Merve", "Aksoy", "Semaver", -6, 1, -3, 0);
+        Odunc(db, tr, "Can", "Polat", "Tutunamayanlar", -6, 1, null, 0);
+        Odunc(db, tr, "Emre", "Öztürk", "Nutuk", -5, 2, -2, 0);
+        Odunc(db, tr, "Selin", "Yıldız", "Hayvan Çiftliği", -4, 3, -1, 0);
+        Odunc(db, tr, "İrem", "Güneş", "Küçük Prens", -3, 4, null, 0);
+        Odunc(db, tr, "Can", "Polat", "Dönüşüm", -3, 4, null, 0);
+        Odunc(db, tr, "Ali", "Çelik", "Safahat", -3, 4, -1, 0);
+        Odunc(db, tr, "Merve", "Aksoy", "Kuyucaklı Yusuf", -2, 5, null, 0);
+        Odunc(db, tr, "Fatma", "Arslan", "Çalıkuşu", -1, 6, null, 0);
+        Odunc(db, tr, "Burak", "Doğan", "Devlet", -1, 6, null, 0);
+        Odunc(db, tr, "Ali", "Çelik", "1984", 0, 7, null, 0);
+        Odunc(db, tr, "Selin", "Yıldız", "Şeker Portakalı", 0, 10, null, 0);
+        Odunc(db, tr, "Emre", "Öztürk", "Kozmos", 0, 7, null, 0);
         tr.Commit();
     }
 
@@ -343,7 +391,7 @@ public static class Db
         cmd.ExecuteNonQuery();
     }
 
-    private static void Kitap(SqlConnection db, SqlTransaction tr, string ad, string yazar, string tur, int sayfa, string raf, int adet, string isbn)
+    private static void Kitap(SqlConnection db, SqlTransaction tr, string ad, string yazar, string tur, int sayfa, string raf, int adet, string? isbn)
     {
         using var cmd = new SqlCommand(
             "INSERT INTO Kitap (Ad, Yazar, Tur, Sayfa, Raf, Adet, Isbn) VALUES (@Ad, @Yazar, @Tur, @Sayfa, @Raf, @Adet, @Isbn)",
@@ -354,7 +402,7 @@ public static class Db
         cmd.Parameters.AddWithValue("@Sayfa", sayfa);
         cmd.Parameters.AddWithValue("@Raf", raf);
         cmd.Parameters.AddWithValue("@Adet", adet);
-        cmd.Parameters.AddWithValue("@Isbn", isbn);
+        cmd.Parameters.AddWithValue("@Isbn", (object?)isbn ?? DBNull.Value);
         cmd.ExecuteNonQuery();
     }
 

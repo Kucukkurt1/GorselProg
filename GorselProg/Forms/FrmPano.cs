@@ -248,7 +248,7 @@ public class FrmPano : Form
         var satir = new Panel
         {
             Location = new Point(0, y),
-            Size = new Size(636, 68),
+            Size = new Size(612, 68),
             BackColor = Color.White
         };
         var daire = new Panel
@@ -279,7 +279,7 @@ public class FrmPano : Form
             BackColor = Color.White,
             AutoSize = false,
             Location = new Point(68, 12),
-            Size = new Size(380, 24)
+            Size = new Size(340, 24)
         });
         satir.Controls.Add(new Label
         {
@@ -289,7 +289,7 @@ public class FrmPano : Form
             BackColor = Color.White,
             AutoSize = false,
             Location = new Point(68, 36),
-            Size = new Size(380, 20)
+            Size = new Size(340, 20)
         });
         satir.Controls.Add(new Label
         {
@@ -299,7 +299,7 @@ public class FrmPano : Form
             BackColor = Color.White,
             TextAlign = ContentAlignment.MiddleRight,
             AutoSize = false,
-            Location = new Point(440, 0),
+            Location = new Point(416, 0),
             Size = new Size(180, 68)
         });
         return satir;
