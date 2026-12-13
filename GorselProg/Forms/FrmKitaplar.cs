@@ -27,11 +27,11 @@ public class FrmKitaplar : Sayfa
 
     public FrmKitaplar() : base("Kitaplar")
     {
-        ClientSize = new Size(1180, 800);
+        ClientSize = new Size(1180, 768);
         foreach (Control kontrol in Controls)
         {
             if (ReferenceEquals(kontrol, Kagit))
-                kontrol.Size = new Size(1124, 692);
+                kontrol.Size = new Size(1124, 660);
             else if (kontrol is Panel ust)
             {
                 ust.Width = 1124;
@@ -101,9 +101,9 @@ public class FrmKitaplar : Sayfa
         int y = 56;
         Kagit.Controls.Add(Alan("Kitap adı", txtAd, 752, y, 340));
         Kagit.Controls.Add(Alan("Yazar", txtYazar, 752, y += 62, 340));
-        Kagit.Controls.Add(Liste("Tür", cmbTur, "cmbTur", Turler, 752, y += 62, 340));
+        Kagit.Controls.Add(Liste("Tür", cmbTur, "cmbTur", Turler, 752, y += 62, 340, inceCerceve: true));
         Kagit.Controls.Add(Alan("Sayfa", txtSayfa, 752, y += 62, 340));
-        Kagit.Controls.Add(Liste("Raf", cmbRaf, "cmbRaf", Raflar, 752, y += 62, 340));
+        Kagit.Controls.Add(Liste("Raf", cmbRaf, "cmbRaf", Raflar, 752, y += 62, 340, inceCerceve: true));
         Kagit.Controls.Add(Alan("Adet", txtAdet, 752, y += 62, 340));
         Kagit.Controls.Add(Alan("ISBN", txtIsbn, 752, y += 62, 340));
 
@@ -460,7 +460,7 @@ public class FrmKitaplar : Sayfa
             BackColor = renk,
             AutoSize = false,
             Location = new Point(0, 0),
-            Size = new Size(genislik, 16)
+            Size = new Size(genislik, 18)
         });
         var cerceve = new Panel
         {
@@ -509,7 +509,7 @@ public class FrmKitaplar : Sayfa
             BackColor = renk,
             AutoSize = false,
             Location = new Point(0, 0),
-            Size = new Size(genislik, 16)
+            Size = new Size(genislik, 18)
         });
         var cerceve = new Panel
         {

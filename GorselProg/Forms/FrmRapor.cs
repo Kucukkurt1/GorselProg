@@ -19,11 +19,11 @@ public class FrmRapor : Sayfa
 
     public FrmRapor() : base("Rapor")
     {
-        ClientSize = new Size(1180, 800);
+        ClientSize = new Size(1180, 768);
         foreach (Control kontrol in Controls)
         {
             if (ReferenceEquals(kontrol, Kagit))
-                kontrol.Size = new Size(1124, 692);
+                kontrol.Size = new Size(1124, 660);
             else if (kontrol is Panel ust)
             {
                 ust.Width = 1124;
@@ -46,7 +46,7 @@ public class FrmRapor : Sayfa
         });
 
         pnlGunler.Location = new Point(28, 228);
-        pnlGunler.Size = new Size(330, 436);
+        pnlGunler.Size = new Size(330, 404);
         pnlGunler.AutoScroll = true;
         pnlGunler.BackColor = Tema.Kagit;
         Kagit.Controls.Add(pnlGunler);
@@ -59,7 +59,7 @@ public class FrmRapor : Sayfa
         Kagit.Controls.Add(lblKayitBaslik);
 
         pnlKayitlar.Location = new Point(374, 228);
-        pnlKayitlar.Size = new Size(722, 436);
+        pnlKayitlar.Size = new Size(722, 404);
         pnlKayitlar.AutoScroll = true;
         pnlKayitlar.BackColor = Tema.Kagit;
         Kagit.Controls.Add(pnlKayitlar);
@@ -327,7 +327,7 @@ public class FrmRapor : Sayfa
             ForeColor = Tema.Yazi,
             BackColor = Color.White,
             Location = new Point(0, 0),
-            Size = new Size(198, 16)
+            Size = new Size(198, 18)
         });
         kutu.Format = DateTimePickerFormat.Short;
         kutu.Font = Tema.Govde;
@@ -356,7 +356,7 @@ public class FrmRapor : Sayfa
             ForeColor = Tema.Yazi,
             BackColor = Color.White,
             Location = new Point(0, 0),
-            Size = new Size(198, 16)
+            Size = new Size(198, 18)
         });
         var cerceve = new Panel
         {
@@ -411,7 +411,7 @@ public class FrmRapor : Sayfa
             ForeColor = Tema.Yazi,
             BackColor = Color.White,
             Location = new Point(0, 0),
-            Size = new Size(390, 16)
+            Size = new Size(390, 18)
         });
         var cerceve = new Panel
         {

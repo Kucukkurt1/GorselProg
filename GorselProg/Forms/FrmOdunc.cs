@@ -311,7 +311,7 @@ public class FrmOdunc : Sayfa
             ForeColor = Tema.Yazi,
             BackColor = Color.White,
             Location = new Point(0, 0),
-            Size = new Size(genislik, 16)
+            Size = new Size(genislik, 18)
         });
         var cerceve = new Panel
         {

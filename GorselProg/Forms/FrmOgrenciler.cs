@@ -80,7 +80,7 @@ public class FrmOgrenciler : Sayfa
             ForeColor = Tema.Yazi,
             BackColor = Color.White,
             Location = new Point(16, 8),
-            Size = new Size(200, 16)
+            Size = new Size(200, 18)
         });
         var cerceve = new Panel
         {
@@ -286,7 +286,7 @@ public class FrmOgrenciler : Sayfa
             ForeColor = Tema.Yazi,
             BackColor = Tema.Kagit,
             Location = new Point(0, 0),
-            Size = new Size(320, 16)
+            Size = new Size(320, 18)
         });
         var cerceve = new Panel { Location = new Point(0, 18), Size = new Size(320, 36), BackColor = Tema.Vurgu, Padding = new Padding(1) };
         var ic = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(8, 8, 8, 0) };
